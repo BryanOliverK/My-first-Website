@@ -1,0 +1,168 @@
+/* --- RESET BÁSICO --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    font-family: "Rubik", sans-serif;
+    overflow: hidden;
+}
+
+/* --- MAIN --- */
+main {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- BIOGRAFIAS --- */
+main .biografia {
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease-in-out;
+
+    z-index: 1;
+}
+
+main .biografia.selecionada {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+/* --- IMAGEM --- */
+main .biografia picture,
+main .biografia .imagem {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+main .biografia .imagem {
+    object-fit: cover;
+    z-index: 0;
+
+    transform: scale(1.1);
+    transition: transform 1.2s ease-out;
+}
+
+main .biografia.selecionada .imagem {
+    transform: scale(1);
+}
+
+/* 🔥 GRADIENTE CORRETO (FINALMENTE) */
+main .biografia::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(92deg, rgba(0,0,0,0.85) 25%, rgba(0,0,0,0) 70%);
+    
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- TEXTO --- */
+.conteudo {
+    position: absolute;
+    top: 0;
+    left: 300px;
+
+    height: 100%;
+    max-width: 500px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    z-index: 2; /* 🔥 acima do gradiente */
+
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: 0.2s;
+}
+
+main .biografia.selecionada .conteudo {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.conteudo .nome {
+    color: #0081c2;
+    font-family: "Italian Sex Party";
+    font-size: 80px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.conteudo .descricao {
+    color: #fff;
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+/* --- BOTÕES --- */
+.botoes {
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 300px;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.botoes .botao {
+    border: none;
+    background-color: rgba(0, 0, 0, 0.5);
+
+    width: 200px;
+    height: 200px;
+
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.botoes .botao img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+
+    filter: grayscale(50%);
+    transition: filter 0.3s;
+}
+
+.botoes .botao.selecionado img {
+    filter: grayscale(0%);
+}
+
+.botoes .botao.selecionado {
+    transform: scale(1.15);
+}
+
+/* CORES */
+.botoes .botao.bio1.selecionado { box-shadow: 0 0 20px #0081c2; }
+.botoes .botao.bio2.selecionado { box-shadow: 0 0 20px #9747FF; }
+.botoes .botao.bio3.selecionado { box-shadow: 0 0 20px #E4309A; }
+.botoes .botao.bio4.selecionado { box-shadow: 0 0 20px #05eef2; }   
